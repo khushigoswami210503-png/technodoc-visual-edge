@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">
+  <defs>
+    <linearGradient id="eagleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4FB3D9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E3A8A;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Eagle/Bird Symbol -->
+  <g transform="translate(150, 40)">
+    <!-- Left Wing -->
+    <path d="M-40,0 Q-60,10 -70,20 L-65,18 L-60,16 L-55,14 L-50,12 L-45,10 L-40,8 Z" fill="url(#eagleGradient)" />
+    <!-- Right Wing -->
+    <path d="M40,0 Q60,10 70,20 L65,18 L60,16 L55,14 L50,12 L45,10 L40,8 Z" fill="url(#eagleGradient)" />
+    <!-- Body -->
+    <ellipse cx="0" cy="0" rx="15" ry="20" fill="url(#eagleGradient)" />
+    <!-- Head -->
+    <circle cx="0" cy="-15" r="10" fill="url(#eagleGradient)" />
+    
+    <!-- Decorative dots - left side -->
+    <circle cx="-75" cy="15" r="4" fill="#4FB3D9" />
+    <circle cx="-80" cy="20" r="3.5" fill="#4FB3D9" />
+    <circle cx="-85" cy="25" r="3" fill="#1E3A8A" />
+    
+    <!-- Decorative dots - right side -->
+    <circle cx="75" cy="15" r="4" fill="#4FB3D9" />
+    <circle cx="80" cy="20" r="3.5" fill="#4FB3D9" />
+    <circle cx="85" cy="25" r="3" fill="#1E3A8A" />
+    
+    <!-- Decorative swirls - left -->
+    <path d="M-70,25 Q-75,30 -80,35 Q-75,32 -70,30" stroke="#4FB3D9" stroke-width="2" fill="none" />
+    <circle cx="-82" cy="36" r="2.5" fill="#1E3A8A" />
+    
+    <!-- Decorative swirls - right -->
+    <path d="M70,25 Q75,30 80,35 Q75,32 70,30" stroke="#4FB3D9" stroke-width="2" fill="none" />
+    <circle cx="82" cy="36" r="2.5" fill="#1E3A8A" />
+  </g>
+  
+  <!-- Text: TechnoDoc -->
+  <text x="150" y="110" font-family="Arial, sans-serif" font-weight="bold" font-size="36" fill="#4FB3D9" text-anchor="middle">TechnoDoc</text>
+  
+  <!-- Text: Solutions -->
+  <text x="150" y="145" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#1E3A8A" text-anchor="middle">Solutions</text>
+  
+  <!-- Tagline -->
+  <text x="150" y="165" font-family="Arial, sans-serif" font-size="12" fill="#64748B" text-anchor="middle">A doctor for your technology</text>
+</svg>

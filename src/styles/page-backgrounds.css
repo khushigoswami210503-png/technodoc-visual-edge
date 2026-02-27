@@ -1,0 +1,352 @@
+/* Page-Specific Background Styles */
+
+/* ===== HOME/INDEX PAGE ===== */
+.page-home {
+  --bg-primary: linear-gradient(135deg, hsl(220 50% 8%) 0%, hsl(205 60% 12%) 50%, hsl(220 45% 10%) 100%);
+  --bg-accent: hsl(205 100% 62%);
+}
+
+.page-home::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, hsl(205 100% 62% / 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, hsl(220 80% 50% / 0.08) 0%, transparent 50%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== ABOUT PAGE ===== */
+.page-about {
+  --bg-primary: linear-gradient(135deg, hsl(30 30% 10%) 0%, hsl(220 50% 12%) 50%, hsl(30 20% 8%) 100%);
+  --bg-accent: hsl(45 95% 55%);
+}
+
+.page-about::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, hsl(45 100% 65% / 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, hsl(30 80% 55% / 0.08) 0%, transparent 45%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== SERVICES PAGE ===== */
+.page-services {
+  --bg-primary: linear-gradient(135deg, hsl(220 50% 8%) 0%, hsl(210 60% 12%) 50%, hsl(220 45% 10%) 100%);
+  --bg-accent: hsl(200 100% 55%);
+}
+
+.page-services::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 35%, hsl(200 100% 62% / 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 75% 65%, hsl(210 90% 60% / 0.08) 0%, transparent 50%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== BLOG PAGE ===== */
+.page-blog {
+  --bg-primary: linear-gradient(135deg, hsl(200 50% 10%) 0%, hsl(180 45% 12%) 50%, hsl(200 48% 9%) 100%);
+  --bg-accent: hsl(180 80% 55%);
+}
+
+.page-blog::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 40% 30%, hsl(180 80% 60% / 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 60% 70%, hsl(200 70% 50% / 0.08) 0%, transparent 50%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== BLOG POST PAGE ===== */
+.page-blog-post {
+  --bg-primary: linear-gradient(135deg, hsl(190 50% 10%) 0%, hsl(175 45% 12%) 50%, hsl(190 48% 9%) 100%);
+  --bg-accent: hsl(145 70% 50%);
+}
+
+.page-blog-post::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 35% 25%, hsl(145 70% 60% / 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 65% 75%, hsl(175 65% 50% / 0.08) 0%, transparent 50%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== CONTACT PAGE ===== */
+.page-contact {
+  --bg-primary: linear-gradient(135deg, hsl(260 60% 8%) 0%, hsl(240 50% 12%) 50%, hsl(260 55% 10%) 100%);
+  --bg-accent: hsl(240 100% 60%);
+}
+
+.page-contact::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, hsl(240 100% 65% / 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, hsl(260 90% 55% / 0.08) 0%, transparent 45%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== FAQ PAGE ===== */
+.page-faq {
+  --bg-primary: linear-gradient(135deg, hsl(220 50% 9%) 0%, hsl(190 55% 11%) 50%, hsl(220 48% 8%) 100%);
+  --bg-accent: hsl(280 75% 60%);
+}
+
+.page-faq::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, hsl(280 75% 70% / 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, hsl(260 80% 60% / 0.08) 0%, transparent 45%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== TESTIMONIALS PAGE ===== */
+.page-testimonials {
+  --bg-primary: linear-gradient(135deg, hsl(230 50% 9%) 0%, hsl(260 45% 12%) 50%, hsl(230 48% 8%) 100%);
+  --bg-accent: hsl(45 95% 55%);
+}
+
+.page-testimonials::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 35%, hsl(45 100% 65% / 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 75% 65%, hsl(30 90% 60% / 0.08) 0%, transparent 45%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== SERVICE DETAIL PAGE ===== */
+.page-service-detail {
+  --bg-primary: linear-gradient(135deg, hsl(215 55% 8%) 0%, hsl(200 50% 12%) 50%, hsl(215 48% 10%) 100%);
+  --bg-accent: hsl(200 95% 60%);
+}
+
+.page-service-detail::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, hsl(200 95% 65% / 0.10) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, hsl(215 85% 55% / 0.08) 0%, transparent 45%),
+    var(--bg-primary);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* HTML/PHP Page Backgrounds */
+
+/* ===== HOME PAGE HTML/PHP ===== */
+.hero-section {
+  background: linear-gradient(135deg, hsl(220 50% 8%) 0%, hsl(205 60% 12%) 50%, hsl(220 45% 10%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, hsl(205 100% 62% / 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, hsl(220 80% 50% / 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ===== ABOUT PAGE HTML/PHP ===== */
+.about-hero {
+  background: linear-gradient(135deg, hsl(30 30% 10%) 0%, hsl(220 50% 12%) 50%, hsl(30 20% 8%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, hsl(45 100% 65% / 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, hsl(30 80% 55% / 0.10) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* ===== SERVICES PAGE HTML/PHP ===== */
+.services-section {
+  background: linear-gradient(135deg, hsl(220 50% 8%) 0%, hsl(210 60% 12%) 50%, hsl(220 45% 10%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.services-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 35%, hsl(200 100% 62% / 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 75% 65%, hsl(210 90% 60% / 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ===== BLOG PAGE HTML/PHP ===== */
+.blog-hero {
+  background: linear-gradient(135deg, hsl(200 50% 10%) 0%, hsl(180 45% 12%) 50%, hsl(200 48% 9%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 40% 30%, hsl(180 80% 60% / 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 60% 70%, hsl(200 70% 50% / 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ===== CONTACT PAGE HTML/PHP ===== */
+.contact-hero {
+  background: linear-gradient(135deg, hsl(260 60% 8%) 0%, hsl(240 50% 12%) 50%, hsl(260 55% 10%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, hsl(240 100% 65% / 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, hsl(260 90% 55% / 0.10) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* ===== FAQ PAGE HTML/PHP ===== */
+.faq-hero {
+  background: linear-gradient(135deg, hsl(220 50% 9%) 0%, hsl(190 55% 11%) 50%, hsl(220 48% 8%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, hsl(280 75% 70% / 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, hsl(260 80% 60% / 0.10) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* ===== TESTIMONIALS PAGE HTML/PHP ===== */
+.testimonials-hero {
+  background: linear-gradient(135deg, hsl(230 50% 9%) 0%, hsl(260 45% 12%) 50%, hsl(230 48% 8%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 35%, hsl(45 100% 65% / 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 75% 65%, hsl(30 90% 60% / 0.10) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* ===== PRIVACY PAGE HTML/PHP ===== */
+.privacy-hero {
+  background: linear-gradient(135deg, hsl(200 50% 9%) 0%, hsl(210 55% 12%) 50%, hsl(200 48% 8%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.privacy-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 40%, hsl(200 100% 65% / 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, hsl(210 90% 55% / 0.10) 0%, transparent 45%);
+  pointer-events: none;
+}

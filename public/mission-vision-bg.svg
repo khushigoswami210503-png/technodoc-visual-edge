@@ -1,0 +1,93 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="missionGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="hsl(205 100% 62%)" />
+      <stop offset="100%" stopColor="hsl(260 80% 60%)" />
+    </linearGradient>
+    <radialGradient id="targetGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="hsl(205 100% 62%)" stopOpacity="0.3" />
+      <stop offset="100%" stopColor="hsl(260 80% 60%)" stopOpacity="0.1" />
+    </radialGradient>
+    <filter id="missionGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circles representing ripple effect -->
+  <circle cx="200" cy="150" r="120" fill="url(#targetGradient)" />
+  
+  <!-- Outer ring -->
+  <circle cx="200" cy="150" r="100" fill="none" stroke="hsl(205 100% 62%)" strokeWidth="1" opacity="0.3" />
+  
+  <!-- Middle ring -->
+  <circle cx="200" cy="150" r="70" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="1.5" opacity="0.4" />
+  
+  <!-- Inner ring -->
+  <circle cx="200" cy="150" r="40" fill="none" stroke="hsl(205 100% 62%)" strokeWidth="2" opacity="0.5" />
+
+  <!-- Center target circle -->
+  <circle cx="200" cy="150" r="25" fill="url(#missionGradient)" filter="url(#missionGlow)" />
+
+  <!-- Target arrow pointing upward -->
+  <g transform="translate(200, 150)">
+    <path d="M 0 -30 L 8 -10 L 0 -5 L -8 -10 Z" fill="hsl(205 100% 90%)" filter="url(#missionGlow)" />
+  </g>
+
+  <!-- Left vision element - compass/direction -->
+  <g transform="translate(80, 100)">
+    <!-- Compass circle -->
+    <circle cx="0" cy="0" r="30" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="2" opacity="0.6" />
+    <!-- Cardinal points -->
+    <circle cx="0" cy="-25" r="3" fill="hsl(260 80% 60%)" opacity="0.8" />
+    <circle cx="25" cy="0" r="3" fill="hsl(205 100% 62%)" opacity="0.8" />
+    <circle cx="0" cy="25" r="3" fill="hsl(260 80% 60%)" opacity="0.6" />
+    <circle cx="-25" cy="0" r="3" fill="hsl(205 100% 62%)" opacity="0.6" />
+    <!-- Center dot -->
+    <circle cx="0" cy="0" r="4" fill="hsl(205 100% 62%)" filter="url(#missionGlow)" />
+  </g>
+
+  <!-- Right growth element - ascending lines -->
+  <g transform="translate(320, 100)">
+    <line x1="-20" y1="20" x2="-10" y2="0" stroke="hsl(205 100% 62%)" strokeWidth="2" opacity="0.7" strokeLinecap="round" />
+    <line x1="0" y1="15" x2="10" y2="-5" stroke="hsl(260 80% 60%)" strokeWidth="2" opacity="0.7" strokeLinecap="round" />
+    <line x1="20" y1="10" x2="30" y2="-10" stroke="hsl(205 100% 62%)" strokeWidth="2" opacity="0.7" strokeLinecap="round" />
+    <circle cx="-10" cy="0" r="3" fill="hsl(205 100% 62%)" />
+    <circle cx="10" cy="-5" r="3" fill="hsl(260 80% 60%)" />
+    <circle cx="30" cy="-10" r="3" fill="hsl(205 100% 62%)" />
+  </g>
+
+  <!-- Bottom left - innovation/lightbulb concept -->
+  <g transform="translate(100, 230)">
+    <!-- Bulb shape -->
+    <circle cx="0" cy="-8" r="12" fill="hsl(205 100% 62%)" opacity="0.7" filter="url(#missionGlow)" />
+    <!-- Base -->
+    <rect x="-3" y="4" width="6" height="8" fill="hsl(260 80% 60%)" opacity="0.6" />
+    <!-- Glow lines -->
+    <line x1="0" y1="-22" x2="0" y2="-28" stroke="hsl(205 100% 62%)" strokeWidth="1.5" opacity="0.5" strokeLinecap="round" />
+    <line x1="15" y1="-10" x2="22" y2="-15" stroke="hsl(260 80% 60%)" strokeWidth="1.5" opacity="0.5" strokeLinecap="round" />
+    <line x1="-15" y1="-10" x2="-22" y2="-15" stroke="hsl(205 100% 62%)" strokeWidth="1.5" opacity="0.5" strokeLinecap="round" />
+  </g>
+
+  <!-- Bottom right - connection/network concept -->
+  <g transform="translate(300, 240)">
+    <!-- Nodes -->
+    <circle cx="-15" cy="-10" r="4" fill="hsl(260 80% 60%)" filter="url(#missionGlow)" />
+    <circle cx="15" cy="-10" r="4" fill="hsl(205 100% 62%)" filter="url(#missionGlow)" />
+    <circle cx="0" cy="15" r="4" fill="hsl(260 80% 60%)" filter="url(#missionGlow)" />
+    
+    <!-- Connecting lines -->
+    <line x1="-15" y1="-10" x2="0" y2="15" stroke="hsl(205 100% 62%)" strokeWidth="1" opacity="0.6" />
+    <line x1="15" y1="-10" x2="0" y2="15" stroke="hsl(260 80% 60%)" strokeWidth="1" opacity="0.6" />
+    <line x1="-15" y1="-10" x2="15" y2="-10" stroke="hsl(205 100% 62%)" strokeWidth="1" opacity="0.6" />
+  </g>
+
+  <!-- Floating accent circles -->
+  <circle cx="50" cy="50" r="3" fill="hsl(205 100% 62%)" opacity="0.3" />
+  <circle cx="350" cy="50" r="3" fill="hsl(260 80% 60%)" opacity="0.3" />
+  <circle cx="70" cy="280" r="3" fill="hsl(260 80% 60%)" opacity="0.3" />
+  <circle cx="330" cy="270" r="3" fill="hsl(205 100% 62%)" opacity="0.3" />
+</svg>

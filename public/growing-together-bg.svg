@@ -1,0 +1,98 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="networkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="hsl(205 100% 62%)" />
+      <stop offset="100%" stopColor="hsl(260 80% 60%)" />
+    </linearGradient>
+    <radialGradient id="nodeGradient" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stopColor="hsl(205 100% 80%)" />
+      <stop offset="100%" stopColor="hsl(205 100% 50%)" />
+    </radialGradient>
+    <filter id="nodeGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background gradient -->
+  <rect width="400" height="300" fill="none" />
+
+  <!-- Connection lines - forming a network web -->
+  <g stroke="url(#networkGradient)" strokeWidth="1.5" opacity="0.4" fill="none">
+    <!-- Center to outer connections -->
+    <line x1="200" y1="150" x2="80" y2="80" />
+    <line x1="200" y1="150" x2="320" y2="80" />
+    <line x1="200" y1="150" x2="60" y2="150" />
+    <line x1="200" y1="150" x2="340" y2="150" />
+    <line x1="200" y1="150" x2="80" y2="220" />
+    <line x1="200" y1="150" x2="320" y2="220" />
+    
+    <!-- Outer ring connections -->
+    <line x1="80" y1="80" x2="320" y2="80" />
+    <line x1="80" y1="220" x2="320" y2="220" />
+    <line x1="80" y1="80" x2="80" y2="220" />
+    <line x1="320" y1="80" x2="320" y2="220" />
+    
+    <!-- Secondary connections for depth -->
+    <line x1="80" y1="80" x2="140" y2="120" />
+    <line x1="320" y1="80" x2="260" y2="120" />
+    <line x1="80" y1="220" x2="140" y2="180" />
+    <line x1="320" y1="220" x2="260" y2="180" />
+  </g>
+
+  <!-- Center node - main hub -->
+  <circle cx="200" cy="150" r="14" fill="url(#nodeGradient)" filter="url(#strongGlow)" strokeWidth="2" stroke="hsl(205 100% 62%)" />
+  <circle cx="200" cy="150" r="14" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="1" opacity="0.6" strokeDasharray="2,2" />
+
+  <!-- Top left node -->
+  <circle cx="80" cy="80" r="10" fill="hsl(260 80% 60%)" filter="url(#nodeGlow)" />
+  <circle cx="80" cy="80" r="10" fill="none" stroke="hsl(205 100% 62%)" strokeWidth="1" opacity="0.5" />
+
+  <!-- Top right node -->
+  <circle cx="320" cy="80" r="10" fill="hsl(205 100% 62%)" filter="url(#nodeGlow)" />
+  <circle cx="320" cy="80" r="10" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="1" opacity="0.5" />
+
+  <!-- Left node -->
+  <circle cx="60" cy="150" r="9" fill="hsl(205 100% 62%)" filter="url(#nodeGlow)" opacity="0.9" />
+  <circle cx="60" cy="150" r="9" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="1" opacity="0.4" />
+
+  <!-- Right node -->
+  <circle cx="340" cy="150" r="9" fill="hsl(260 80% 60%)" filter="url(#nodeGlow)" opacity="0.9" />
+  <circle cx="340" cy="150" r="9" fill="none" stroke="hsl(205 100% 62%)" strokeWidth="1" opacity="0.4" />
+
+  <!-- Bottom left node -->
+  <circle cx="80" cy="220" r="10" fill="hsl(205 100% 62%)" filter="url(#nodeGlow)" />
+  <circle cx="80" cy="220" r="10" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="1" opacity="0.5" />
+
+  <!-- Bottom right node -->
+  <circle cx="320" cy="220" r="10" fill="hsl(260 80% 60%)" filter="url(#nodeGlow)" />
+  <circle cx="320" cy="220" r="10" fill="none" stroke="hsl(205 100% 62%)" strokeWidth="1" opacity="0.5" />
+
+  <!-- Secondary nodes at middle edges -->
+  <circle cx="140" cy="120" r="6" fill="hsl(205 100% 62%)" filter="url(#nodeGlow)" opacity="0.7" />
+  <circle cx="260" cy="120" r="6" fill="hsl(260 80% 60%)" filter="url(#nodeGlow)" opacity="0.7" />
+  <circle cx="140" cy="180" r="6" fill="hsl(260 80% 60%)" filter="url(#nodeGlow)" opacity="0.7" />
+  <circle cx="260" cy="180" r="6" fill="hsl(205 100% 62%)" filter="url(#nodeGlow)" opacity="0.7" />
+
+  <!-- Floating accent dots -->
+  <circle cx="120" cy="60" r="2" fill="hsl(205 100% 62%)" opacity="0.5" />
+  <circle cx="280" cy="60" r="2" fill="hsl(260 80% 60%)" opacity="0.5" />
+  <circle cx="40" cy="150" r="2" fill="hsl(260 80% 60%)" opacity="0.4" />
+  <circle cx="360" cy="150" r="2" fill="hsl(205 100% 62%)" opacity="0.4" />
+  <circle cx="120" cy="240" r="2" fill="hsl(205 100% 62%)" opacity="0.5" />
+  <circle cx="280" cy="240" r="2" fill="hsl(260 80% 60%)" opacity="0.5" />
+
+  <!-- Pulsing rings around main center -->
+  <circle cx="200" cy="150" r="20" fill="none" stroke="hsl(205 100% 62%)" strokeWidth="0.5" opacity="0.3" />
+  <circle cx="200" cy="150" r="28" fill="none" stroke="hsl(260 80% 60%)" strokeWidth="0.5" opacity="0.2" />
+</svg>
