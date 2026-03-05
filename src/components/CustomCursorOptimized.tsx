@@ -81,13 +81,8 @@ const CustomCursorOptimized = () => {
         resize();
         window.addEventListener("resize", resize);
 
-        // OPTIMIZED: Throttle mouse move slightly for performance but keep feeling "fast"
-        let lastMoveTime = 0;
+        // OPTIMIZED: Removed throttling - capture every position update immediately
         const onMouseMove = (e: MouseEvent) => {
-            const now = performance.now();
-            if (now - lastMoveTime < 16) return; // 60hz limit (no heavy throttling)
-            lastMoveTime = now;
-
             mouse.current.x = e.clientX;
             mouse.current.y = e.clientY;
 
@@ -137,15 +132,8 @@ const CustomCursorOptimized = () => {
             if (glow) glow.style.opacity = "1";
         };
 
-        // OPTIMIZED: Animation loop with trail rendering
-        let lastFrameTime = 0;
-        const animate = (currentTime: number) => {
-            // Limit to 60 FPS
-            if (currentTime - lastFrameTime < 16) {
-                animId.current = requestAnimationFrame(animate);
-                return;
-            }
-            lastFrameTime = currentTime;
+        // OPTIMIZED: Animation loop with trail rendering - REMOVED frame throttling for smooth 120+ FPS
+        const animate = () => {
 
             const col = colorRef.current;
             const tCol = targetColor.current;
@@ -157,21 +145,21 @@ const CustomCursorOptimized = () => {
 
             const hsla = (a: number) => `hsla(${col.h}, ${col.s}%, ${col.l}%, ${a})`;
 
-            // Smooth cursor position with spring physics - MORE RESPONSIVE
+            // Smooth cursor position with spring physics - MAXIMUM RESPONSIVENESS
             const dx = mouse.current.x - smoothMouse.current.x;
             const dy = mouse.current.y - smoothMouse.current.y;
 
-            velocity.current.x += dx * 0.25;  // Increased from 0.15 to 0.25
-            velocity.current.y += dy * 0.25;  // Increased from 0.15 to 0.25
-            velocity.current.x *= 0.85;       // Increased from 0.75 to 0.85
-            velocity.current.y *= 0.85;       // Increased from 0.75 to 0.85
+            velocity.current.x += dx * 0.4;   // Increased from 0.25
+            velocity.current.y += dy * 0.4;   // Increased from 0.25
+            velocity.current.x *= 0.88;       // Increased from 0.85
+            velocity.current.y *= 0.88;       // Increased from 0.85
 
             smoothMouse.current.x += velocity.current.x;
             smoothMouse.current.y += velocity.current.y;
 
-            // Ring follows with softer lerp - MORE RESPONSIVE
-            ringPos.current.x = lerp(ringPos.current.x, mouse.current.x, 0.25);  // Increased from 0.15
-            ringPos.current.y = lerp(ringPos.current.y, mouse.current.y, 0.25);  // Increased from 0.15
+            // Ring follows with softer lerp - MAXIMUM RESPONSIVENESS
+            ringPos.current.x = lerp(ringPos.current.x, mouse.current.x, 0.35);  // Increased from 0.25
+            ringPos.current.y = lerp(ringPos.current.y, mouse.current.y, 0.35);  // Increased from 0.25
 
             // Dot — immediate, small
             const dotSize = isClicking.current ? 6 : 10;
@@ -238,7 +226,6 @@ const CustomCursorOptimized = () => {
                 ctx.strokeText(p.char, p.x, p.y);
                 ctx.fillText(p.char, p.x, p.y);
             }
-            animId.current = requestAnimationFrame(animate);
         };
 
         window.addEventListener("mousemove", onMouseMove, { passive: true });
@@ -248,7 +235,12 @@ const CustomCursorOptimized = () => {
         window.addEventListener("mouseup", onMouseUp);
         document.addEventListener("mouseleave", onMouseLeave);
         document.addEventListener("mouseenter", onMouseEnter);
-        animId.current = requestAnimationFrame(animate);
+        
+        const frameLoop = () => {
+            animate();
+            animId.current = requestAnimationFrame(frameLoop);
+        };
+        animId.current = requestAnimationFrame(frameLoop);
 
         return () => {
             cancelAnimationFrame(animId.current);
