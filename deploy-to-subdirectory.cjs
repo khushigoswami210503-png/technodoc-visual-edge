@@ -5,7 +5,7 @@ const querystring = require('node:querystring');
 
 // Configuration
 const config = {
-    subdirectory: 'demo-8',
+    subdirectory: 'technodoc/demo/1',
     serverData: {
         host: '43.225.55.146',
         port: 2083,

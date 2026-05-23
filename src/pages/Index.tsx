@@ -33,7 +33,7 @@ const Index = () => {
             <div
               className="absolute inset-0 opacity-60 mix-blend-soft-light"
               style={{
-                backgroundImage: 'url(/service_infrastructure_server_room.png)',
+                backgroundImage: `url(${import.meta.env.BASE_URL}service_infrastructure_server_room.png)`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }}
@@ -66,18 +66,20 @@ const Index = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1, duration: 0.8 }}
           >
-            <div className="dimension-card p-4 w-48 border-accent/20 bg-background/50 backdrop-blur-sm">
-              <div className="text-[10px] text-accent font-mono mb-2 uppercase tracking-widest">System Status</div>
-              <div className="flex items-center gap-2 mb-1">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-xs font-medium text-foreground">All Systems Online</span>
+            <Link to="/services/it-infrastructure" className="block cursor-pointer group">
+              <div className="dimension-card p-4 w-48 border-accent/20 bg-background/50 backdrop-blur-sm hover:border-accent/50 hover:bg-background/70 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(205,100%,62%,0.2)]">
+                <div className="text-[10px] text-accent font-mono mb-2 uppercase tracking-widest">System Status</div>
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                  <span className="text-xs font-medium text-foreground">All Systems Online</span>
+                </div>
+                <div className="w-full h-px bg-accent/20 my-2" />
+                <div className="flex justify-between text-[10px] text-muted-foreground">
+                  <span>Uptime</span>
+                  <span className="text-accent">99.99%</span>
+                </div>
               </div>
-              <div className="w-full h-px bg-accent/20 my-2" />
-              <div className="flex justify-between text-[10px] text-muted-foreground">
-                <span>Uptime</span>
-                <span className="text-accent">99.99%</span>
-              </div>
-            </div>
+            </Link>
           </motion.div>
 
           <motion.div
@@ -86,21 +88,23 @@ const Index = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1.2, duration: 0.8 }}
           >
-            <div className="dimension-card p-4 w-48 border-accent/20 bg-background/50 backdrop-blur-sm">
-              <div className="text-[10px] text-accent font-mono mb-2 uppercase tracking-widest">Active Threats</div>
-              <div className="flex items-center gap-2 mb-1">
-                <Shield size={12} className="text-accent" />
-                <span className="text-xs font-medium text-foreground">Zero Detected</span>
+            <Link to="/services/network-security" className="block cursor-pointer group">
+              <div className="dimension-card p-4 w-48 border-accent/20 bg-background/50 backdrop-blur-sm hover:border-accent/50 hover:bg-background/70 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(205,100%,62%,0.2)]">
+                <div className="text-[10px] text-accent font-mono mb-2 uppercase tracking-widest">Active Threats</div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Shield size={12} className="text-accent" />
+                  <span className="text-xs font-medium text-foreground">Zero Detected</span>
+                </div>
+                <div className="w-full h-1 bg-accent/10 rounded-full mt-2 overflow-hidden">
+                  <motion.div
+                    className="h-full bg-accent"
+                    initial={{ width: 0 }}
+                    animate={{ width: "100%" }}
+                    transition={{ duration: 1.5, ease: "easeInOut" }}
+                  />
+                </div>
               </div>
-              <div className="w-full h-1 bg-accent/10 rounded-full mt-2 overflow-hidden">
-                <motion.div
-                  className="h-full bg-accent"
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 1.5, ease: "easeInOut" }}
-                />
-              </div>
-            </div>
+            </Link>
           </motion.div>
 
           {/* Main Content */}
@@ -120,12 +124,19 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-5xl md:text-8xl font-heading font-black mb-6 leading-[0.9] tracking-tight"
+              className="text-5xl md:text-8xl font-heading font-bold mb-2 leading-[1] tracking-tight text-white"
             >
-              TECH<span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50">NODOC</span>
-              <br />
-              <span className="text-shimmer">SOLUTIONS</span>
+              TechnoDoc
             </motion.h1>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="text-4xl md:text-7xl font-heading font-black mb-6 leading-[1] tracking-tight text-blue-400"
+            >
+              Solutions
+            </motion.h2>
 
             <motion.p
               initial={{ opacity: 0 }}
@@ -242,7 +253,7 @@ const Index = () => {
                   <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-accent" />
 
                   <img
-                    src="/service_security_cyber_shield.png"
+                    src={`${import.meta.env.BASE_URL}service_security_cyber_shield.png`}
                     alt="Cybersecurity Defense"
                     className="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700"
                   />

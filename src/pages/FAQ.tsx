@@ -42,7 +42,7 @@ const FAQ = () => {
           {/* Background: FAQ Theme Image */}
           <div className="absolute inset-0">
             <img
-              src="/faq_hero_3d_abstract.png"
+              src={`${import.meta.env.BASE_URL}faq_hero_3d_abstract.png`}
               alt="FAQ Help Support"
               className="w-full h-full object-cover opacity-80"
             />
@@ -97,14 +97,14 @@ const FAQ = () => {
           {/* Background Image */}
           <div className="absolute inset-0">
             <img
-              src="/faq_hero_3d_abstract.png"
+              src={`${import.meta.env.BASE_URL}faq_hero_3d_abstract.png`}
               alt=""
               className="w-full h-full object-cover opacity-60"
               aria-hidden="true"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background" />
           </div>
-          
+
           <div className="container mx-auto px-6 max-w-3xl relative z-10">
 
             {/* Category Tabs */}
@@ -213,7 +213,7 @@ const FAQ = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
           </div>
-          
+
           <div className="container mx-auto px-6 max-w-2xl relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}

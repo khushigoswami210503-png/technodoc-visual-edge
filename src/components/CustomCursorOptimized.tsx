@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 
 // Page-specific cursor colors
@@ -19,20 +20,29 @@ function getPageColor(pathname: string) {
     return { h: 205, s: 100, l: 62 };
 }
 
+interface BinaryParticle {
+    x: number;
+    y: number;
+    life: number;
+    char: string;
+    velocityX: number;
+    velocityY: number;
+}
+
 const CustomCursorOptimized = () => {
     const dotRef = useRef<HTMLDivElement>(null);
     const ringRef = useRef<HTMLDivElement>(null);
     const glowRef = useRef<HTMLDivElement>(null);
-    const trailCanvasRef = useRef<HTMLCanvasElement>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
     const location = useLocation();
 
-    const mouse = useRef({ x: -100, y: -100 });
-    const smoothMouse = useRef({ x: -100, y: -100 });
-    const ringPos = useRef({ x: -100, y: -100 });
-    const velocity = useRef({ x: 0, y: 0 });
+    const mouse = useRef({ x: 0, y: 0 });
+    const dotPos = useRef({ x: 0, y: 0 });
+    const ringPos = useRef({ x: 0, y: 0 });
     const isHovering = useRef(false);
     const isClicking = useRef(false);
-    const binaryParticles = useRef<{ x: number; y: number; life: number; char: string; velocityY: number }[]>([]);
+    const binaryParticles = useRef<BinaryParticle[]>([]);
+    const spawnCounter = useRef(0);
     const animId = useRef<number>(0);
     const colorRef = useRef(getPageColor("/"));
     const targetColor = useRef(getPageColor("/"));
@@ -48,17 +58,18 @@ const CustomCursorOptimized = () => {
         const dot = dotRef.current;
         const ring = ringRef.current;
         const glow = glowRef.current;
-        const canvas = trailCanvasRef.current;
+        const canvas = canvasRef.current;
         if (!dot || !ring || !glow || !canvas) return;
 
-        const ctx = canvas.getContext("2d", { alpha: true });
+        const ctx = canvas.getContext("2d", { alpha: true, willReadFrequently: false });
         if (!ctx) return;
 
-        // Safari detection
+        // Device detection
         const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        const isMobile = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
-        // Touch device check
-        if ("ontouchstart" in window) {
+        // Hide cursor on touch devices
+        if (isMobile) {
             dot.style.display = "none";
             ring.style.display = "none";
             glow.style.display = "none";
@@ -66,7 +77,37 @@ const CustomCursorOptimized = () => {
             return;
         }
 
-        // Safari-specific: Force hardware acceleration
+        // ═══════════════════════════════════════════════════════════════════════
+        // CANVAS SETUP: Perfect viewport alignment (critical for particle positioning)
+        // ═══════════════════════════════════════════════════════════════════════
+        const setupCanvas = () => {
+            const dpr = window.devicePixelRatio || 1;
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            // Set canvas internal resolution for crisp rendering
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+
+            // Set CSS size to match viewport exactly
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+
+            // Scale context for high-DPI displays
+            if (dpr !== 1) {
+                ctx.scale(dpr, dpr);
+            }
+
+            // Ensure no offset
+            canvas.style.margin = "0";
+            canvas.style.padding = "0";
+            canvas.style.border = "none";
+        };
+
+        setupCanvas();
+        window.addEventListener("resize", setupCanvas);
+
+        // Hardware acceleration hints
         if (isSafari) {
             dot.style.webkitTransform = "translateZ(0)";
             ring.style.webkitTransform = "translateZ(0)";
@@ -74,29 +115,36 @@ const CustomCursorOptimized = () => {
             canvas.style.webkitTransform = "translateZ(0)";
         }
 
-        const resize = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-        resize();
-        window.addEventListener("resize", resize);
-
-        // OPTIMIZED: Removed throttling - capture every position update immediately
+        // ═══════════════════════════════════════════════════════════════════════
+        // EVENT HANDLERS
+        // ═══════════════════════════════════════════════════════════════════════
         const onMouseMove = (e: MouseEvent) => {
-            mouse.current.x = e.clientX;
-            mouse.current.y = e.clientY;
+            // Store cursor position (viewport-relative, unaffected by scroll)
+            const cursorX = e.clientX;
+            const cursorY = e.clientY;
 
-            // Fast responsive spawn
-            if (Math.random() > 0.1) {
+            mouse.current.x = cursorX;
+            mouse.current.y = cursorY;
+
+            // Spawn particles frequently (every frame at ~60fps gives continuous trail)
+            spawnCounter.current++;
+            if (spawnCounter.current >= 2) {  // Spawn every 2 events = ~30 particles per sec
+                spawnCounter.current = 0;
+
                 binaryParticles.current.push({
-                    x: e.clientX,
-                    y: e.clientY + 10, // Just below the cursor ring
+                    x: cursorX,
+                    y: cursorY,
                     life: 1,
                     char: Math.random() > 0.5 ? "1" : "0",
-                    velocityY: Math.random() * 2.0 + 1.0 // Faster distinct fall
+                    velocityX: 0,
+                    velocityY: 0.8  // Gentle constant fall
                 });
+
+                // Keep particle pool manageable (limit prevents memory bloat)
+                if (binaryParticles.current.length > 100) {
+                    binaryParticles.current.splice(0, 10);  // Remove oldest 10
+                }
             }
-            if (binaryParticles.current.length > 35) binaryParticles.current.shift(); // Keep count strictly optimized
         };
 
         const onMouseOver = (e: MouseEvent) => {
@@ -106,145 +154,152 @@ const CustomCursorOptimized = () => {
             }
         };
 
-        const onMouseOut = () => {
-            isHovering.current = false;
-        };
-
-        const onMouseDown = () => {
-            isClicking.current = true;
-        };
-
-        const onMouseUp = () => {
-            isClicking.current = false;
-        };
+        const onMouseOut = () => { isHovering.current = false; };
+        const onMouseDown = () => { isClicking.current = true; };
+        const onMouseUp = () => { isClicking.current = false; };
 
         const onMouseLeave = () => {
-            // Hide cursor elements when mouse leaves window
-            if (dot) dot.style.opacity = "0";
-            if (ring) ring.style.opacity = "0";
-            if (glow) glow.style.opacity = "0";
+            dot.style.opacity = "0";
+            ring.style.opacity = "0";
+            glow.style.opacity = "0";
         };
 
         const onMouseEnter = () => {
-            // Show cursor elements when mouse enters window
-            if (dot) dot.style.opacity = "1";
-            if (ring) ring.style.opacity = "1";
-            if (glow) glow.style.opacity = "1";
+            dot.style.opacity = "1";
+            ring.style.opacity = "1";
+            glow.style.opacity = "1";
         };
 
-        // OPTIMIZED: Animation loop with trail rendering - REMOVED frame throttling for smooth 120+ FPS
+        // ═══════════════════════════════════════════════════════════════════════
+        // ANIMATION LOOP
+        // ═══════════════════════════════════════════════════════════════════════
         const animate = () => {
-
             const col = colorRef.current;
             const tCol = targetColor.current;
 
-            // Smoothly interpolate cursor color
-            col.h = lerp(col.h, tCol.h, 0.05);
-            col.s = lerp(col.s, tCol.s, 0.05);
-            col.l = lerp(col.l, tCol.l, 0.05);
+            // Smooth color interpolation
+            col.h = lerp(col.h, tCol.h, 0.08);
+            col.s = lerp(col.s, tCol.s, 0.08);
+            col.l = lerp(col.l, tCol.l, 0.08);
 
-            const hsla = (a: number) => `hsla(${col.h}, ${col.s}%, ${col.l}%, ${a})`;
+            const hsla = (a: number) => {
+                // Clamp alpha to 0-1 range
+                const clampedAlpha = Math.max(0, Math.min(1, a));
+                return `hsla(${Math.round(col.h)}, ${Math.round(col.s)}%, ${Math.round(col.l)}%, ${clampedAlpha})`;
+            };
 
-            // Smooth cursor position with spring physics - MAXIMUM RESPONSIVENESS
-            const dx = mouse.current.x - smoothMouse.current.x;
-            const dy = mouse.current.y - smoothMouse.current.y;
+            // ═══════════════════════════════════════════════════════════════════
+            // DOT: Ultra-responsive cursor center
+            // ═══════════════════════════════════════════════════════════════════
+            dotPos.current.x = lerp(dotPos.current.x, mouse.current.x, 0.99);
+            dotPos.current.y = lerp(dotPos.current.y, mouse.current.y, 0.99);
 
-            velocity.current.x += dx * 0.4;   // Increased from 0.25
-            velocity.current.y += dy * 0.4;   // Increased from 0.25
-            velocity.current.x *= 0.88;       // Increased from 0.85
-            velocity.current.y *= 0.88;       // Increased from 0.85
-
-            smoothMouse.current.x += velocity.current.x;
-            smoothMouse.current.y += velocity.current.y;
-
-            // Ring follows with softer lerp - MAXIMUM RESPONSIVENESS
-            ringPos.current.x = lerp(ringPos.current.x, mouse.current.x, 0.35);  // Increased from 0.25
-            ringPos.current.y = lerp(ringPos.current.y, mouse.current.y, 0.35);  // Increased from 0.25
-
-            // Dot — immediate, small
             const dotSize = isClicking.current ? 6 : 10;
             dot.style.width = `${dotSize}px`;
             dot.style.height = `${dotSize}px`;
-            const dotTransform = `translate(${smoothMouse.current.x - dotSize / 2}px, ${smoothMouse.current.y - dotSize / 2}px) translateZ(0)`;
+
+            const dotTransform = `translate3d(${Math.round(dotPos.current.x - dotSize / 2)}px, ${Math.round(dotPos.current.y - dotSize / 2)}px, 0)`;
             dot.style.transform = dotTransform;
             if (isSafari) dot.style.webkitTransform = dotTransform;
-            dot.style.background = `radial-gradient(circle, ${hsla(1)}, ${hsla(0.7)})`;
-            dot.style.boxShadow = `0 0 15px ${hsla(0.8)}, 0 0 30px ${hsla(0.4)}`;
 
-            // Ring — elastic follow
+            dot.style.background = `radial-gradient(circle, ${hsla(1)}, ${hsla(0.7)})`;
+            dot.style.boxShadow = `0 0 12px ${hsla(0.85)}, 0 0 24px ${hsla(0.45)}, 0 0 36px ${hsla(0.2)}`;
+
+            // ═══════════════════════════════════════════════════════════════════
+            // RING: Trailing element
+            // ═══════════════════════════════════════════════════════════════════
+            ringPos.current.x = lerp(ringPos.current.x, mouse.current.x, 0.7);
+            ringPos.current.y = lerp(ringPos.current.y, mouse.current.y, 0.7);
+
             const ringScale = isHovering.current ? 1.6 : isClicking.current ? 0.7 : 1;
             const ringSize = 40;
-            const ringTransform = `translate(${ringPos.current.x - ringSize / 2}px, ${ringPos.current.y - ringSize / 2}px) scale(${ringScale}) translateZ(0)`;
+
+            const ringTransform = `translate3d(${Math.round(ringPos.current.x - ringSize / 2)}px, ${Math.round(ringPos.current.y - ringSize / 2)}px, 0) scale(${ringScale})`;
             ring.style.transform = ringTransform;
             if (isSafari) ring.style.webkitTransform = ringTransform;
+
             ring.style.borderColor = isHovering.current ? hsla(0.6) : hsla(0.25);
             ring.style.backgroundColor = isHovering.current ? hsla(0.06) : "transparent";
 
-            // Glow orb — ambient light (REDUCED intensity)
-            const glowTransform = `translate(${ringPos.current.x - 60}px, ${ringPos.current.y - 60}px) translateZ(0)`;
+            // ═══════════════════════════════════════════════════════════════════
+            // GLOW: Ambient light effect
+            // ═══════════════════════════════════════════════════════════════════
+            const glowTransform = `translate3d(${Math.round(ringPos.current.x - 60)}px, ${Math.round(ringPos.current.y - 60)}px, 0)`;
             glow.style.transform = glowTransform;
             if (isSafari) glow.style.webkitTransform = glowTransform;
-            glow.style.background = `radial-gradient(circle, ${hsla(0.04)}, transparent 70%)`;
+            glow.style.background = `radial-gradient(circle, ${hsla(0.06)}, transparent 70%)`;
 
-            // Draw binary particles on canvas
+            // ═══════════════════════════════════════════════════════════════════
+            // BINARY PARTICLES: Matrix rain effect
+            // ═══════════════════════════════════════════════════════════════════
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const particles = binaryParticles.current;
 
-            // Make the text noticeably larger - "huge bold text"
-            ctx.font = "bold 24px 'Courier New', Courier, monospace";
+            // Setup text rendering for small, crisp numbers
+            ctx.font = "bold 11px 'Courier New', 'Courier', monospace";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
 
-            const isDarkTheme = document.documentElement.classList.contains("dark");
+            // Update and render each particle
+            for (let i = binaryParticles.current.length - 1; i >= 0; i--) {
+                const p = binaryParticles.current[i];
 
-            // Age and update particles
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.life -= 0.015; // Clean fade
-
-                // Straight vertical falling logic
+                // Physics: Apply gravity and decay
+                p.life -= 0.015;  // ~67 frames = ~1.1 seconds at 60fps
                 p.y += p.velocityY;
+                p.velocityY = Math.min(p.velocityY + 0.15, 3);  // Accelerate downward with terminal velocity
 
+                // Remove dead particles
                 if (p.life <= 0) {
-                    particles.splice(i, 1);
+                    binaryParticles.current.splice(i, 1);
                     continue;
                 }
 
-                // Smooth fade
-                let alpha = p.life > 0.8 ? ((1 - p.life) / 0.2) : (p.life / 0.8);
-                alpha = Math.min(1, Math.max(0, alpha));
+                // Calculate opacity with smooth fade-out
+                const alpha = Math.max(0, p.life);
 
-                // OPTIMIZED COLOR: Remove shadowBlur (which causes lag). Use stark contrasting fill instead.
-                // Bright neon theme color matching the page's current styling.
-                const hslStr = hsla(alpha);
-                ctx.fillStyle = hslStr;
+                // Draw shadow/glow (subtle)
+                ctx.fillStyle = hsla(alpha * 0.3);
+                ctx.fillText(p.char, p.x + 1, p.y + 1);
 
-                // Add a permanent high contrast stroke for perfect visibility, removing the need for slow shadows
-                ctx.strokeStyle = isDarkTheme ? `rgba(255, 255, 255, ${alpha * 0.8})` : `rgba(15, 23, 42, ${alpha * 0.9})`;
-                ctx.lineWidth = 1.5;
-
-                ctx.strokeText(p.char, p.x, p.y);
+                // Draw main character (bright, crisp)
+                ctx.fillStyle = hsla(Math.min(1, alpha * 1.2));
                 ctx.fillText(p.char, p.x, p.y);
+
+                // Optional: glow edge (very subtle for depth)
+                if (alpha > 0.3) {
+                    ctx.strokeStyle = hsla(alpha * 0.5);
+                    ctx.lineWidth = 0.5;
+                    ctx.strokeText(p.char, p.x, p.y);
+                }
             }
         };
 
+        // ═══════════════════════════════════════════════════════════════════════
+        // EVENT LISTENERS (Passive for performance)
+        // ═══════════════════════════════════════════════════════════════════════
         window.addEventListener("mousemove", onMouseMove, { passive: true });
-        document.addEventListener("mouseover", onMouseOver);
-        document.addEventListener("mouseout", onMouseOut);
-        window.addEventListener("mousedown", onMouseDown);
-        window.addEventListener("mouseup", onMouseUp);
-        document.addEventListener("mouseleave", onMouseLeave);
-        document.addEventListener("mouseenter", onMouseEnter);
-        
+        document.addEventListener("mouseover", onMouseOver, { passive: true });
+        document.addEventListener("mouseout", onMouseOut, { passive: true });
+        window.addEventListener("mousedown", onMouseDown, { passive: true });
+        window.addEventListener("mouseup", onMouseUp, { passive: true });
+        document.addEventListener("mouseleave", onMouseLeave, { passive: true });
+        document.addEventListener("mouseenter", onMouseEnter, { passive: true });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // ANIMATION FRAME LOOP
+        // ═══════════════════════════════════════════════════════════════════════
         const frameLoop = () => {
             animate();
             animId.current = requestAnimationFrame(frameLoop);
         };
         animId.current = requestAnimationFrame(frameLoop);
 
+        // ═══════════════════════════════════════════════════════════════════════
+        // CLEANUP
+        // ═══════════════════════════════════════════════════════════════════════
         return () => {
             cancelAnimationFrame(animId.current);
-            window.removeEventListener("resize", resize);
+            window.removeEventListener("resize", setupCanvas);
             window.removeEventListener("mousemove", onMouseMove);
             document.removeEventListener("mouseover", onMouseOver);
             document.removeEventListener("mouseout", onMouseOut);
@@ -255,38 +310,97 @@ const CustomCursorOptimized = () => {
         };
     }, [lerp]);
 
-    return (
+    // ─────────────────────────────────────────────────────────────────────────
+    // RENDER: Portal to document.body to bypass any transform issues
+    // ─────────────────────────────────────────────────────────────────────────
+    const cursorElements = (
         <>
-            {/* Trail Canvas */}
+            {/* Canvas: Binary particle rendering engine */}
             <canvas
-                ref={trailCanvasRef}
-                className="fixed inset-0 pointer-events-none z-[9999] block"
+                ref={canvasRef}
+                style={{
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                    pointerEvents: "none",
+                    zIndex: 2147483644,
+                    display: "block",
+                    margin: 0,
+                    padding: 0,
+                    border: "none",
+                    background: "transparent",
+                }}
             />
-            {/* Ambient glow */}
+
+            {/* Glow: Ambient light backdrop */}
             <div
                 ref={glowRef}
-                className="fixed top-0 left-0 w-32 h-32 rounded-full pointer-events-none z-[9995] hidden lg:block"
-                style={{ filter: "blur(30px)" }}
-            />
-            {/* Dot */}
-            <div
-                ref={dotRef}
-                className="fixed top-0 left-0 w-[10px] h-[10px] rounded-full z-[9999] pointer-events-none hidden lg:block"
                 style={{
-                    transition: "width 0.2s, height 0.2s",
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "120px",
+                    height: "120px",
+                    borderRadius: "50%",
+                    pointerEvents: "none",
+                    zIndex: 2147483645,
+                    filter: "blur(35px)",
+                    display: "none",
+                    willChange: "transform",
+                    margin: 0,
+                    padding: 0,
                 }}
+                className="lg:!block"
             />
-            {/* Ring */}
+
+            {/* Ring: Trailing circle */}
             <div
                 ref={ringRef}
-                className="fixed top-0 left-0 w-10 h-10 rounded-full z-[9998] pointer-events-none border-2 hidden lg:block"
                 style={{
-                    borderColor: "hsl(205 100% 62% / 0.25)",
-                    transition: "border-color 0.3s, background-color 0.3s, transform 0.08s linear",
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    zIndex: 2147483646,
+                    pointerEvents: "none",
+                    border: "2px solid hsl(205 100% 62% / 0.25)",
+                    display: "none",
+                    willChange: "transform",
+                    transition: "border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                    margin: 0,
+                    padding: 0,
                 }}
+                className="lg:!block"
+            />
+
+            {/* Dot: Cursor center point */}
+            <div
+                ref={dotRef}
+                style={{
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "10px",
+                    height: "10px",
+                    borderRadius: "50%",
+                    zIndex: 2147483647,
+                    pointerEvents: "none",
+                    display: "none",
+                    willChange: "transform",
+                    transition: "width 0.1s ease-out, height 0.1s ease-out",
+                    margin: 0,
+                    padding: 0,
+                }}
+                className="lg:!block"
             />
         </>
     );
+
+    return createPortal(cursorElements, document.body);
 };
 
 export default CustomCursorOptimized;

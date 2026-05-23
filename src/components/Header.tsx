@@ -80,18 +80,24 @@ const Header = () => {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${scrolled ? "glass-panel bg-background/80 border-border/40 backdrop-blur-xl py-3 shadow-[0_4px_30px_hsl(0_0_0_/_0.1)]" : "bg-transparent border-transparent py-6"}`}
       >
         <div className="container mx-auto px-6 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-4 group">
+            {/* eagle square logo on left */}
             <img
-              src="/technodoc_logo_final.jpg"
-              alt="TechnoDoc Solutions - A doctor for your technology"
-              className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              src={`${import.meta.env.BASE_URL}OnlySquareLogo.png`}
+              alt="TechnoDoc Solutions eagle logo"
+              className="h-10 sm:h-14 w-auto flex-shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="flex flex-col justify-center">
-              <span className="font-heading font-black text-xl tracking-tight leading-none text-foreground group-hover:text-accent transition-colors duration-300">
-                TechnoDoc
-              </span>
-              <span className="text-xs uppercase tracking-[0.2em] text-accent font-medium leading-none mt-1 group-hover:tracking-[0.25em] transition-all duration-500">
-                Solutions
+
+            {/* text section: horizontal group with company name and tagline stacked vertically */}
+            <div className="flex flex-col justify-center leading-tight">
+              {/* textual logo image */}
+              <img
+                src={`${import.meta.env.BASE_URL}OnlyText.png`}
+                alt="TechnoDoc Solutions"
+                className="h-4 sm:h-6 w-auto object-contain"
+              />
+              <span className="text-xs text-foreground mt-1">
+                A doctor for your technology
               </span>
             </div>
           </Link>
@@ -110,7 +116,7 @@ const Header = () => {
               to="/contact"
               className="nav-pill-btn group ml-2"
             >
-              <span className="relative z-20">Get Started</span>
+              <span className="relative z-20">Get Support</span>
               <ChevronRight size={14} className="relative z-20 ml-1" />
             </Link>
           </nav>

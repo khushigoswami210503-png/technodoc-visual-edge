@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @layer base {
   :root {
@@ -64,6 +64,13 @@
     --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
     --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Typography Optimization */
+    --heading-letter-spacing: 0.01em;
+    --heading-line-height: 1.2;
+    --body-line-height: 1.6;
+    --heading-font-weight-bold: 700;
+    --heading-font-weight-black: 900;
   }
 }
 
@@ -74,13 +81,28 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
+    line-height: var(--body-line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
     cursor: auto;
     /* Safari: Ensure default cursor is visible */
+  }
+
+  /* ===== COOKIE CONSENT LOCK ===== */
+  /* Applied to body when cookie popup is active */
+  body.cookie-lock {
+    overflow: hidden;
+  }
+
+  body.cookie-lock header,
+  body.cookie-lock main,
+  body.cookie-lock section,
+  body.cookie-lock footer {
+    filter: blur(6px);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   h1,
@@ -90,6 +112,8 @@
   h5,
   h6 {
     @apply font-heading;
+    line-height: var(--heading-line-height);
+    letter-spacing: var(--heading-letter-spacing);
   }
 
   ::selection {
@@ -1065,5 +1089,46 @@
       outline: 0.4em solid transparent;
       outline-offset: 0.4em;
     }
+  }
+
+  /* ===== POLICY MODALS ===== */
+  .policy-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999999; /* slightly above the popup */
+    padding: 1rem;
+  }
+
+  .policy-box {
+    position: relative;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border) / 0.5);
+    width: 100%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .policy-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-size: 24px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: hsl(var(--muted-foreground));
+    transition: color 0.2s;
+  }
+
+  .policy-close:hover {
+    color: hsl(var(--foreground));
   }
 }

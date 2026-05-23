@@ -5,6 +5,7 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  base: '/technodoc/demo/1/',
   server: {
     host: "0.0.0.0", // Allows access via IP like 192.168.2.6
     port: 8081, // Changed from default/occupied to 8081

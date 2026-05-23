@@ -156,7 +156,7 @@ const About = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/70 to-background" />
           </div>
-          
+
           <div className="absolute inset-0">
             <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-accent/20 to-transparent hidden md:block" />
           </div>
@@ -207,7 +207,7 @@ const About = () => {
         <section className="py-20 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10">
             <img
-              src="/about_mission_vision_abstract.png"
+              src={`${import.meta.env.BASE_URL}about_mission_vision_abstract.png`}
               alt=""
               className="w-full h-full object-cover"
             />

@@ -1,8 +1,8 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /demo-8/
+  RewriteBase /technodoc/demo/1/
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /demo-8/index.html [L]
+  RewriteRule . /technodoc/demo/1/index.html [L]
 </IfModule>

@@ -27,7 +27,7 @@ const footerLinks = [
       { name: "Blog", path: "/blog" },
       { name: "Case Studies", path: "/testimonials" },
       { name: "FAQ", path: "/faq" },
-      { name: "Privacy Policy", path: "/privacy" }, // Placeholder
+      { name: "Privacy Policy", path: "/privacy-policy" }, // Updated path
     ],
   },
 ];
@@ -52,7 +52,7 @@ const Footer = () => {
           <div className="lg:col-span-2">
             <Link to="/" className="inline-flex items-center gap-3 mb-6 group">
               <img
-                src="/technodoc_logo_final.jpg"
+                src={`${import.meta.env.BASE_URL}technodoc_logo_final.jpg`}
                 alt="TechnoDoc Solutions"
                 className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
@@ -108,8 +108,8 @@ const Footer = () => {
             © {new Date().getFullYear()} TechnoDoc Solutions. All rights reserved.
           </p>
           <div className="flex gap-8">
-            <Link to="/privacy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Terms of Service</Link>
+            <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="text-muted-foreground hover:text-foreground text-sm transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>
